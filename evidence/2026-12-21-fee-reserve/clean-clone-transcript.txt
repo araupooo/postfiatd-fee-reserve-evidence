@@ -1,0 +1,508 @@
+$ cp -r <staged pack> /tmp/clean-fee && cd /tmp/clean-fee
+$ python3 harness/model.py
+{
+  "cases": [
+    {
+      "actual": 10000000,
+      "case": "reserve_owner0",
+      "expected": 10000000,
+      "pass": true
+    },
+    {
+      "actual": 12000000,
+      "case": "reserve_owner1",
+      "expected": 12000000,
+      "pass": true
+    },
+    {
+      "actual": 20000000,
+      "case": "reserve_owner5",
+      "expected": 20000000,
+      "pass": true
+    },
+    {
+      "actual": 210000000,
+      "case": "reserve_owner100",
+      "expected": 210000000,
+      "pass": true
+    },
+    {
+      "actual": 10,
+      "case": "base_fee_no_signers",
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "actual": 40,
+      "case": "base_fee_3_signers",
+      "expected": 40,
+      "pass": true
+    },
+    {
+      "actual": 90,
+      "case": "base_fee_8_signers",
+      "expected": 90,
+      "pass": true
+    },
+    {
+      "actual": 10,
+      "case": "load_normal",
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "case": "load_double",
+      "expected": 20,
+      "pass": true
+    },
+    {
+      "actual": 40,
+      "case": "load_remote_dominates",
+      "expected": 40,
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "case": "load_zero_fee",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": 10,
+      "case": "load_unlimited_privilege",
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "actual": 50,
+      "case": "load_unlimited_beyond_4x",
+      "expected": 50,
+      "pass": true
+    },
+    {
+      "actual": [
+        256,
+        1,
+        false
+      ],
+      "case": "raise_first_noop",
+      "expected": [
+        256,
+        1,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        320,
+        2,
+        true
+      ],
+      "case": "raise_second_quarter",
+      "expected": [
+        320,
+        2,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        1280,
+        2,
+        true
+      ],
+      "case": "raise_catches_remote",
+      "expected": [
+        1280,
+        2,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        256000000,
+        2,
+        false
+      ],
+      "case": "raise_capped_no_change",
+      "expected": [
+        256000000,
+        2,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        768,
+        true
+      ],
+      "case": "lower_quarter",
+      "expected": [
+        768,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        256,
+        true
+      ],
+      "case": "lower_floor_normal",
+      "expected": [
+        256,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        256,
+        false
+      ],
+      "case": "lower_at_normal_noop",
+      "expected": [
+        256,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": 256,
+      "case": "escalation_at_target",
+      "expected": 256,
+      "pass": true
+    },
+    {
+      "actual": 256,
+      "case": "escalation_below_target",
+      "expected": 256,
+      "pass": true
+    },
+    {
+      "actual": 512000,
+      "case": "escalation_double_current",
+      "expected": 512000,
+      "pass": true
+    },
+    {
+      "actual": 20000,
+      "case": "escalation_to_drops",
+      "expected": 20000,
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "trustline_first_exempt",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "case": "trustline_first_owner_count",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "trustline_second_exempt",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_LINE_INSUF_RESERVE",
+      "case": "trustline_third_insuf",
+      "expected": "tecNO_LINE_INSUF_RESERVE",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "trustline_third_funded",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": "tecINSUF_RESERVE_LINE",
+      "case": "trustline_modify_insuf",
+      "expected": "tecINSUF_RESERVE_LINE",
+      "pass": true
+    },
+    {
+      "actual": "tecINSUF_RESERVE_OFFER",
+      "case": "offer_insuf_reserve",
+      "expected": "tecINSUF_RESERVE_OFFER",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "offer_crossed_exception",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "offer_funded",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        0
+      ],
+      "case": "offer_delete_releases",
+      "expected": [
+        "tesSUCCESS",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": "tecINSUFFICIENT_RESERVE",
+      "case": "escrow_insuf_reserve",
+      "expected": "tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "actual": "tecUNFUNDED",
+      "case": "escrow_unfunded_amount",
+      "expected": "tecUNFUNDED",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "escrow_funded",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        0
+      ],
+      "case": "escrow_delete_releases",
+      "expected": [
+        "tesSUCCESS",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": "tecINSUFFICIENT_RESERVE",
+      "case": "check_insuf_reserve",
+      "expected": "tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "check_funded",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        0
+      ],
+      "case": "check_cancel_releases",
+      "expected": [
+        "tesSUCCESS",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": "tecUNFUNDED",
+      "case": "paychan_unfunded_amount",
+      "expected": "tecUNFUNDED",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "paychan_funded",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        0
+      ],
+      "case": "paychan_close_releases",
+      "expected": [
+        "tesSUCCESS",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        1
+      ],
+      "case": "signerlist_one_owner_count",
+      "expected": [
+        "tesSUCCESS",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        5
+      ],
+      "case": "signerlist_legacy_delta_2_plus_n",
+      "expected": [
+        "tesSUCCESS",
+        5
+      ],
+      "pass": true
+    },
+    {
+      "actual": "tecINSUFFICIENT_RESERVE",
+      "case": "signerlist_legacy_insuf",
+      "expected": "tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "fee_exact",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": "telINSUF_FEE_P",
+      "case": "fee_below_due_open",
+      "expected": "telINSUF_FEE_P",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "fee_below_due_closed_skips_due",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_FEE",
+      "case": "fee_negative",
+      "expected": "temBAD_FEE",
+      "pass": true
+    },
+    {
+      "actual": "terINSUF_FEE_B",
+      "case": "fee_exceeds_balance_open",
+      "expected": "terINSUF_FEE_B",
+      "pass": true
+    },
+    {
+      "actual": "tecINSUFF_FEE",
+      "case": "fee_exceeds_balance_closed",
+      "expected": "tecINSUFF_FEE",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS",
+      "case": "fee_zero",
+      "expected": "tesSUCCESS",
+      "pass": true
+    },
+    {
+      "actual": "telINSUF_FEE_P",
+      "case": "fee_multisig_due",
+      "expected": "telINSUF_FEE_P",
+      "pass": true
+    },
+    {
+      "actual": "tecINSUFFICIENT_RESERVE",
+      "case": "reserve_not_load_scaled",
+      "expected": "tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "lifecycle_create_three",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": 16000000,
+      "case": "lifecycle_reserve_at_three",
+      "expected": 16000000,
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        10000000
+      ],
+      "case": "lifecycle_back_to_base",
+      "expected": [
+        0,
+        10000000
+      ],
+      "pass": true
+    },
+    {
+      "actual": "d88e8d8e0de26ef0b7628ea000922d8ad4132036afee30585368c966934edc08",
+      "case": "constants_canonical_sha256_full",
+      "expected": "d88e8d8e0de26ef0b7628ea000922d8ad4132036afee30585368c966934edc08",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "d88e8d8e0de26ef0b7628ea000922d8ad4132036afee30585368c966934edc08",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}HARNESS PASS: all 60 cases passed
+
+exit:0
+$ bash scripts/verify-upstream-pin.sh
++ git init /tmp/tmp.HAdS0T0jzy && cd /tmp/tmp.HAdS0T0jzy
++ git remote add origin https://github.com/postfiatorg/postfiatd.git
++ git fetch --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
++ git checkout FETCH_HEAD
++ git rev-parse HEAD
+0085a1ff885d6a446369cf73a4430f75af22be55
+PIN VERIFIED: HEAD == 0085a1ff885d6a446369cf73a4430f75af22be55
++ grep -n accountReserve include/xrpl/protocol/Fees.h
+49:    accountReserve(std::size_t ownerCount) const
++ grep -n tecINSUF_RESERVE_LINE include/xrpl/protocol/TER.h
+288:    tecINSUF_RESERVE_LINE = 122,
++ grep -n tecINSUFFICIENT_RESERVE include/xrpl/protocol/TER.h
+307:    tecINSUFFICIENT_RESERVE = 141,
++ grep -n account_reserve src/xrpld/core/Config.h
+72:    XRPAmount account_reserve{10 * DROPS_PER_XRP};
+UPSTREAM PIN CHECK PASS
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+exit:0
+$ tamper detection: printf X >> REPORT.md (copy) && sha256sum -c MANIFEST.sha256
+REPORT.md: FAILED
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+exit:1 (nonzero expected: tamper detected)
+CLEAN CLONE PASS (local staged copy; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
